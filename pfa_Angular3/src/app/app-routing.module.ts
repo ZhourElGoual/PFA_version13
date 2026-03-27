@@ -88,7 +88,7 @@ const routes: Routes = [
         data: { roles: ['CLIENT'] }
       },
 
-      // ← AJOUTÉ depuis le projet de ta copine
+ 
       // Client Dashboard
       {
         path: 'client-dash',
@@ -97,7 +97,7 @@ const routes: Routes = [
         data: { roles: ['CLIENT'] }
       },
 
-      // ← AJOUTÉ depuis le projet de ta copine
+ 
       // Equipement
       {
         path: 'equipement/:id',
@@ -149,6 +149,21 @@ const routes: Routes = [
       {
         path: 'sample-page',
         loadComponent: () => import('./demo/extra/sample-page/sample-page.component').then(c => c.SamplePageComponent)
+      },
+
+        // paiement
+      {
+        path: 'abonnement',
+        loadComponent: () => import('./components/paiement/abonnement/abonnement').then(c => c.AbonnementComponent),
+        canActivate: [AuthGuard],
+        data: { roles: ['CLIENT'] }
+      },
+          // paiement
+      {
+        path: 'paiement',
+        loadComponent: () => import('./components/paiement/paiement').then(c => c.PaiementComponent),
+        canActivate: [AuthGuard],
+        data: { roles: ['CLIENT'] }
       }
     ]
   },
@@ -185,7 +200,12 @@ const routes: Routes = [
       }
     ]
   }
+
+
 ];
+
+
+
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

@@ -1,15 +1,26 @@
-<h2>Abonnement</h2>
+<div class="payment-wrapper">
+  <div class="payment-card">
 
-<form [formGroup]="abonnementForm" (ngSubmit)="creerAbonnement()">
+    <h2 class="title">Abonnement</h2>
+    <p class="subtitle">Souscrivez facilement à votre offre</p>
 
-  <label>Email</label>
-  <input type="email" formControlName="email" placeholder="Votre email">
+    <form [formGroup]="abonnementForm" (ngSubmit)="creerAbonnement()">
 
-  <label>Carte bancaire</label>
-  <div id="card-element"></div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="exemple@email.com">
+      </div>
 
-  <button type="submit">
-    Créer Abonnement
-  </button>
+      <div class="form-group">
+        <label>Carte bancaire</label>
+        <div id="card-element" class="card-input"></div>
+      </div>
 
-</form>
+      <button class="pay-button" type="submit" [disabled]="abonnementForm.invalid">
+        Créer Abonnement
+      </button>
+
+    </form>
+    
+  </div>
+</div>

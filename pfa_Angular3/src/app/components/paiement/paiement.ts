@@ -51,11 +51,10 @@ async payerOneShot() {
   if (!this.stripe) return;
 
   try {
-
-    // 1️⃣ Appel backend pour récupérer clientSecret
+    // 1️⃣ Appel backend
     this.clientSecretOneShot = await this.stripeService.payOneShot(this.montant, this.userId);
 
-    // 2️⃣ Confirmer le paiement avec Stripe
+    // 2️⃣ Confirmation Stripe
     const { paymentIntent, error } = await this.stripe.confirmCardPayment(
       this.clientSecretOneShot,
       {
@@ -64,6 +63,9 @@ async payerOneShot() {
         }
       }
     );
+
+    // 🔥 AJOUT ICI
+    // console.log("RESULTAT STRIPE :", paymentIntent, error);
 
     if (error) {
       console.error(error);

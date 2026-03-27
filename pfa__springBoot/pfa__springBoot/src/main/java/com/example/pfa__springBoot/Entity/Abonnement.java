@@ -19,6 +19,7 @@ public class Abonnement {
     private Long userId;
     private String stripeSubscriptionId;
     private String stripePriceId;
+    private String stripeCustomerId;
 
 
     @Column(unique = true, nullable = false)
@@ -36,5 +37,11 @@ public class Abonnement {
     private List<Paiement> paiements;
 
     public void setStripeCustomerId(String stripeCustomerId) {
+        this.stripeCustomerId = stripeCustomerId;
+    }
+
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 }
